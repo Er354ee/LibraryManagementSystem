@@ -1,0 +1,36 @@
+digraph Classes {
+  graph [rankdir=TB, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.8, ranksep=0.8, label="Class Diagram: Library Management System", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#333333"];
+  tk [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5"><tr><td bgcolor="#DDDDDD"><i>tkinter.Tk / ttk.Frame</i></td></tr></table>>];
+  app [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3864"><font color="white"><b>LibraryApp</b></font></td></tr>
+    <tr><td align="left">- conn : sqlite3.Connection<br align="left"/>- status : StringVar<br align="left"/></td></tr>
+    <tr><td align="left">+ __init__()<br align="left"/>+ on_close()<br align="left"/></td></tr></table>>];
+  tab [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#0E7C7B"><font color="white"><b>TableTab</b></font></td></tr>
+    <tr><td align="left">- conn : Connection<br align="left"/>- table : str<br align="left"/>- info : dict<br align="left"/>- entries : dict<br align="left"/>- tree : Treeview<br align="left"/></td></tr>
+    <tr><td align="left">+ add()<br align="left"/>+ show_all()<br align="left"/>+ update()<br align="left"/>+ delete()<br align="left"/>+ search()<br align="left"/>+ delete_results()<br align="left"/>+ clear()<br align="left"/>+ on_select()<br align="left"/></td></tr></table>>];
+  dbm [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#D1495B"><font color="white"><b>«module» database</b></font></td></tr>
+    <tr><td align="left">+ DB_FILE : Path<br align="left"/>+ TABLES : dict<br align="left"/></td></tr>
+    <tr><td align="left">+ connect()<br align="left"/>+ create_tables()<br align="left"/>+ insert(table, values)<br align="left"/>+ get_all(table)<br align="left"/>+ update(table, key, values)<br align="left"/>+ delete(table, key)<br align="left"/>+ search(table, column, text)<br align="left"/></td></tr></table>>];
+  book [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3864"><font color="white"><b>Book</b></font></td></tr>
+    <tr><td align="left">book_id : int<br align="left"/>isbn : str<br align="left"/>title : str<br align="left"/>author : str<br align="left"/>genre : str<br align="left"/>publisher : str<br align="left"/>year : int<br align="left"/>copies : int<br align="left"/></td></tr></table>>];
+  member [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3864"><font color="white"><b>Member</b></font></td></tr>
+    <tr><td align="left">member_id : int<br align="left"/>name : str<br align="left"/>email : str<br align="left"/>phone : str<br align="left"/>member_type : str<br align="left"/>join_date : date<br align="left"/></td></tr></table>>];
+  loan [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1F3864"><font color="white"><b>Loan</b></font></td></tr>
+    <tr><td align="left">loan_id : int<br align="left"/>book_id : int<br align="left"/>member_id : int<br align="left"/>issue_date : date<br align="left"/>due_date : date<br align="left"/>return_date : date<br align="left"/></td></tr></table>>];
+  app -> tk [arrowhead=empty, label=" inherits"];
+  tab -> tk [arrowhead=empty, label=" inherits"];
+  app -> tab [arrowhead=diamond, dir=back, arrowtail=diamond, label=" contains 3"];
+  tab -> dbm [style=dashed, arrowhead=vee, label=" uses"];
+  dbm -> book [style=dashed, arrowhead=vee, label=" stores"];
+  dbm -> member [style=dashed, arrowhead=vee, label=" stores"];
+  dbm -> loan [style=dashed, arrowhead=vee, label=" stores"];
+  member -> loan [arrowhead=none, taillabel="1", headlabel="0..*", label=" borrows"];
+  book -> loan [arrowhead=none, taillabel="1", headlabel="0..*", label=" is lent in"];
+}
