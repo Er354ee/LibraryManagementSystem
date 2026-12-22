@@ -38,6 +38,6 @@ python speed_test.py    # runs the search speed comparison
 ## Group members
 
 - Khalid Abdirahman Jama (01-134252-150)
-- - Abdimalik Said Hussein (01-134252-153)
+- Abdimalik Said Hussein (01-134252-153)
 
 All records are fictional and were generated for testing.
